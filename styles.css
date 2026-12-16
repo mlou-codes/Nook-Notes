@@ -1,0 +1,197 @@
+/* Default Styling */
+:root {
+     --lightyellow: #FCF9D5;
+     --white: #f8f8f8;
+    --mustard: #ffe14b;
+    --gold: #FFD200;
+    --amberglow: #ff9e0c;
+    --orange: #cf7f0e;
+    --toffee: #532611;
+    --skyblue: #cff1ff;
+    --freshsky: #23B3FB;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Schoolbell', Arial, Helvetica, sans-serif;
+    background-color: var(--mustard);
+    font-size: 16px;
+}
+
+/* Header Area */
+header {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 10px 20px;
+    font-size: 1.5rem;
+    margin: 10px 50px;
+}
+
+.controls input {
+    padding: 15px 30px;
+    margin-right: 8px;
+    width: 450px;
+    border-radius: 50px;
+}
+
+/* Main Styling */
+main {
+    display: flex;
+    margin: 10px auto;
+    padding: 35px 10px;
+    border-radius: 50px;
+    background-color: var(--lightyellow);
+    gap: 50px;
+    width: 1800px;
+}
+section#left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    width: 30%;
+}
+
+input#search {
+    padding: 15px 30px;
+    border-radius: 50px;
+    border: 3px dashed var(--orange);
+    width: 360px;
+}
+
+aside#list {
+    width: 400px;
+    height: 500px;
+    overflow-y: auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    border-radius: 50px;
+    margin: 10px 40px 10px;
+    background-color: var(--gold);
+    color: var(--toffee);
+}
+
+#none {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 60px 0;
+    text-align: center;
+}
+
+
+.note-item {
+    padding: 10px 30px 10px;
+    border: 1px solid var(--gold);
+    margin-bottom: 15px;
+    background-color: var(--white);
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.note-item:hover, .note-item:active {
+    border: 1px solid var(--toffee);
+}
+
+.note-item .meta {
+    font-size: 12px;
+    color: var(--toffee);
+}
+
+
+
+section#editor {
+    background-color: var(--amberglow);
+    color: var(--white);
+    border-radius: 50px;
+    padding: 40px 35px;
+    box-sizing: border-box;
+    max-width: 900px;
+}
+
+section#widget {
+width: 10%;
+}
+
+section.hidden {
+    display: none;
+}
+
+input, textarea, button {
+    font-size: 1rem;
+    box-sizing: border-box;
+    border: none;
+}
+
+
+button {
+    background-color: var(--gold);
+    border-radius: 50px;
+    padding: 15px 45px;
+}
+
+button:hover {
+    background-color: var(--mustard);
+}
+
+#title, #content {
+        background-color: var(--amberglow);
+    font-size: 2rem;
+    color: var(--white);
+    font-family: 'Schoolbell';
+    border-bottom: 5px dashed var(--orange);
+}
+
+#title {
+    margin-bottom: 10px;
+    
+}
+
+#content {
+    width: 100%;
+    height: 40vh;
+    padding: 8px;
+    margin-bottom: 8px;
+}
+
+#tags {
+    background-color: var(--amberglow);
+    color: var(--white);
+    font-size: 1.5rem;
+    font-family: 'Schoolbell';
+    padding: 15px  2px;
+    border-bottom: 3px dashed var(--orange);
+    width: 100%;
+    margin-top: 10px;
+}
+
+.editor-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-top: 20px;
+}
+
+.app-note-tag {
+    display: inline-block;
+    padding: 8px;
+    border-radius: 50px;
+    margin-right: 6px;
+    margin-top: 6px;
+    color: var(--white);
+    background-color: var(--freshsky);
+    font-size: 12px;
+}
+
+@media screen and (max-width: 700px) {
+    main {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        padding: 10px 30px;
+        font-size: 1rem !important;
+    }
+}
