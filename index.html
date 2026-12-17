@@ -29,13 +29,16 @@
                             <input type="text" id="tags" placeholder="Tags separated by commas">
 
             <div class="editor-actions">
-                <button id="save">Save</button>
-                <button id="delete">Delete</button>
-                <button id="close">Close</button>
+                <button class="btn" id="saveButton">Save</button>
+                <button class="btn" id="deleteButton">Delete</button>
+                <button class="btn" id="closeButton">Close</button>
             </div>
         </section>
         <section id="widget">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quia iure, vero, illum suscipit hic magnam cumque omnis magni itaque nemo voluptatum similique beatae, est qui dolor totam necessitatibus odit eius.</p>
+            <button class="btn btn-wide" id="musicBtn" onclick="playMusic()">Play Music!</button>
+            <button class="btn btn-wide" id="whiteNoiseBtn" onclick="playWhiteNoise()">Play White Noise</button>
+            <button class="btn btn-wide" id="timerBtn" onclick="startTimer()">Start Timer</button>
+
         </section>
     </main>
     <script src="scripts.js"></script>
