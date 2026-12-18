@@ -1,205 +1,3 @@
-// Declaring variables
-const newNoteBtn = document.getElementById('newNoteBtn');
-const notesHistory = document.getElementById('notesHistory');
-const searchInput = document.getElementById('searchInput');
-const editorSection = document.getElementById('editorSection');
-const nullMessage = document.getElementById('nullMessage');
-const inputContainer = document.getElementById('inputContainer');
-const titleInput = document.getElementById('titleInput');
-const notesInput = document.getElementById('notesInput');
-const tagsInput = document.getElementById('tagsInput');
-const noteTag = document.getElementsByClassName('.noteTag');
-const editorBtns = document.getElementById('editorBtns');
-const saveBtn = document.getElementById('saveBtn');
-const deleteBtn = document.getElementById('deleteBtn');
-const closeBtn = document.getElementById('closeBtn');
-const musicBtn = document.getElementById('musicBtn');
-const whiteNoiseBtn = document.getElementById('whiteNoiseBtn')
-const timerBtn = document.getElementById('timerBtn')
-
-const storageKey = 'notes-v1'
-let notes = []
-let activeId = null
-
-
-// Save notes to local storage
-const saveToStorage = () => {
-    localStorage.setItem(storageKey, JSON.stringify(notes))
-}
-
-// Load notes from local storage
-const loadFromStorage = () => {
-    const raw = localStorage.getItem(storageKey)
-    if (!raw) return
-    try {
-        notes = JSON.parse(raw)
-    } catch {
-        notes = []
-    }
-}
-
-// Format timestamp into a readable string
-const formatDate = ts => {
-    const d = new Date(ts)
-    return d.toLocaleString()
-}
-
-// Render history of notes in the sidebar
-const renderList = filter => {
-    const list = notesHistory;
-    list.innerHTML = '';
-
-    // Filter and sort notes
-    const items = notes
-        .filter(n => {
-            if (!filter) return true
-            const s = filter.toLowerCase()
-            return n.titleInput.toLowerCase().includes(s)
-                || n.notesInput.toLowerCase().includes(s)
-                || (n.tagsInput || []).join(' ').toLowerCase().includes(s)
-        })
-        .sort((a, b) => b.updated - a.updated)
-
-    // Show message if no notes found
-    if (items.length === 0) {
-        const p = document.createElement('div')
-        p.innerHTML = '<img id="userIcon" src="images/user.webp"><p>0 Results Found</p>'
-        p.id = 'none'
-        list.appendChild(p)
-        return
-    }
-
-    // Render each note as a card in the list
-    items.forEach(n => {
-        const item = document.createElement('div')
-        item.className = 'note-item'
-        item.dataset.id = n.id
-
-        const h = document.createElement('div')
-        h.textContent = n.titleInput || 'Untitled'
-        item.appendChild(h)
-
-        const meta = document.createElement('div')
-        meta.className = 'meta'
-        meta.textContent = formatDate(n.updated)
-        item.appendChild(meta)
-
-        // Add tags (if any)
-        if (n.tagsInput && n.tagsInput.length) {
-            const tagWrap = document.createElement('div')
-            n.tagsInput.slice(0, 3).forEach(t => {
-                const tspan = document.createElement('span')
-                tspan.className = 'noteTag'
-                tspan.textContent = t
-                tagWrap.appendChild(tspan)
-            })
-            item.appendChild(tagWrap)
-        }
-
-        // Click event to open note in editor
-        item.addEventListener('click', () => openEditor(n.id))
-        list.appendChild(item)
-    })
-
-    console.clear();
-    console.log(renderList);
-}
-
-const openEditor = id => {
-    activeId = id
-    const note = notes.find(x => x.id === id);
-    editorSection.classList.remove('hidden');
-    inputContainer.classList.remove('hidden');
-    editorBtns.classList.remove('hidden');
-    nullMessage.classList.remove('hidden');
-    titleInput.value = note.titleInput || '';
-    notesInput.value = note.notesInput || '';
-    tagsInput.value = (note.tagsInput || []).join(',');
-}
-
-// Close editor and reset inputs
-const closeEditor = () => {
-    activeId = null
-    hideEditorItems();
-}
-
-const hideEditorItems = () => {
-    editorSection.classList.add('hidden');
-    inputContainer.classList.add('hidden');
-    editorBtns.classList.add('hidden');
-    nullMessage.classList.add('hidden');
-}
-
-
-// Create a new note
-const createNote = () => {
-    const id = 'n_' + Date.now()
-    const now = Date.now()
-    const note = {
-        id,
-        titleInput: '',
-        notesInput: '',
-        tagsInput: [],
-        created: now,
-        updated: now
-    }
-    notes.push(note)
-    saveToStorage()
-    renderList(searchInput.value)
-    openEditor(id)
-}
-
-// Save current note
-const saveNote = () => {
-    if (!activeId) return
-    const note = notes.find(x => x.id === activeId)
-    if (!note) return
-    note.titleInput = titleInput.value.trim()
-    note.notesInput = notesInput.value.trim()
-    note.tagsInput = tagsInput.value.split(',').map(s => s.trim()).filter(Boolean)
-    note.updated = Date.now()
-    saveToStorage()
-    renderList(searchInput.value)
-}
-
-// Delete current note
-const deleteNote = () => {
-    if (!activeId) return
-    notes = notes.filter(x => x.id !== activeId)
-    saveToStorage()
-    renderList(searchInput.value)
-    closeEditor()
-}
-
-
-
-// Bind user events
-const bind = () => {
-    newNoteBtn.addEventListener('click', createNote)
-    saveBtn.addEventListener('click', saveNote)
-    deleteBtn.addEventListener('click', deleteNote)
-    closeBtn.addEventListener('click', closeEditor)
-    searchInput.addEventListener('input', e => renderList(e.target.value))
-
-    // Keyboard shortcut: Ctrl + N creates a new note
-    document.addEventListener('keydown', e => {
-        if (e.ctrlKey && e.key === 'n') {
-            e.preventDefault()
-            createNote()
-        }
-    })
-}
-
-// Initialize app
-const init = () => {
-    loadFromStorage()
-    bind()
-    renderList()
-    closeEditor()
-}
-
-init()
-
 /* Default Styling */
 :root {
   --lightyellow: #FCF9D5;
@@ -232,22 +30,9 @@ header {
   align-content: center;
   font-size: 2rem;
   margin: 10px auto 5px;
-  gap: 5px; animation: float 3s ease-in-out infinite;
+  gap: 5px; 
 }
 
-@keyframes float {
-    0% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-20px);
-    }
-
-    100% {
-        transform: translateY(0);
-    }
-}
 
 /* Main Styling */
 main {
@@ -285,7 +70,7 @@ aside#notesHistory {
   padding: 30px 20px;
   box-sizing: border-box;
   border-radius: 50px;
-  background-color: var(--gold);
+  background-color: var(--mustard);
   color: var(--toffee);
   display: flex;
   flex-direction: column;
@@ -302,7 +87,7 @@ aside#notesHistory {
 .note-item {
   padding: 10px 30px 10px;
   width: 200px;
-  border: 1px solid var(--gold);
+  border: 1px solid var(--mustard);
   margin-bottom: 15px;
   background-color: var(--white);
   border-radius: 50px;
@@ -326,21 +111,13 @@ img#userIcon {
 }
 
 section#editorSection {
-  background-color: var(--gold);
+  background-color: var(--mustard);
   color: var(--white);
   border-radius: 50px;
   padding: 40px 35px;
   box-sizing: border-box;
   width: 650px;
 }
-
-section#widgetSection {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  justify-content: space-evenly;
-}
-
 
 input, textarea, button {
   font-size: 1rem;
@@ -349,7 +126,7 @@ input, textarea, button {
 }
 
 input#titleInput, textarea#notesInput {
-  background-color: var(--gold);
+  background-color: var(--mustard);
   font-size: 2rem;
   color: var(--mocha);
   font-family: 'Schoolbell';
@@ -368,7 +145,7 @@ textarea#notesInput {
 }
 
 input#tagsInput {
-  background-color: var(--gold);
+  background-color: var(--mustard);
   color: var(--mocha);
   font-size: 1.5rem;
   font-family: 'Schoolbell';
@@ -424,6 +201,42 @@ justify-content: center;
   margin: auto auto;
 }
 
+section#widgetSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Canvas */
+div#randomVillagerContainer {
+width: 200px;
+ height: 210px;
+  padding: 10px 15px;
+  display: flex;
+  text-align: center;
+  flex-direction: column;
+  background-color: var(--lightyellow);
+  border-radius: 100%;
+  align-content: space-around;
+  border: 3px dashed var(--orange);
+}
+
+div#randomVillagerContainer img {
+  margin: 2px auto;
+}
+
+div#randomVillagerContainer p {
+ background-color: var(--mustard);
+ color: var(--mocha);
+ border-radius: 50px;
+ width: 60%;
+ margin: 2px auto;
+ font-size: 1.5rem;
+}
+
+
 /* Button Styling */
 button {
   background-color: var(--mocha);
@@ -436,6 +249,62 @@ button:hover {
   background-color: var(--saddlebrown);
 }
 
+/* Animations */
+header { 
+  animation: float 3s ease-in-out infinite;
+}
+
+#villagerIcon { 
+  animation: float_2 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+
+@keyframes float_2 {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+button, #villagerTag {
+  transition: transform 0.5s ease;
+}
+  
+button:hover, #villagerTag:hover {
+transform: scale(1.2);
+}
+
+#userIcon, #nookIcon, #villagerIcon {
+  transition: transform 0.7s ease;
+
+}
+
+#userIcon:hover, #nookIcon:hover, #villagerIcon:hover {
+transform: rotate(360deg) scale(1.8);
+
+}
+
 /* Footer */
 footer {
     text-align: center;
@@ -446,6 +315,8 @@ footer a {
     text-decoration: none;
     color: var(--saddlebrown);
 }
+
+
 
 @media screen and (max-width: 1600px) {
   main {
@@ -466,3 +337,4 @@ footer a {
       font-size: 1rem !important;
   }
 }
+

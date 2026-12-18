@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/validator@latest/validator.min.js"></script>
 </head>
 
 <body>
@@ -27,18 +28,19 @@
         </section>
         <section id="editorSection">
             <div id="nullMessage">
-                <img src="images/nook-icon.png" height="100" width="100">
+                <img id="nookIcon" src="images/nook-icon.png" height="100" width="100">
                 <h2>
                   Welcome to Nook Notes! 
                 </h2>
                 <p>This is an <strong>animal-crossing inspired website</strong> of what a note-taking application could look like on the Nook Phone.</p>
-                <p>To get started, <strong>select "New Note" </strong>and write something you've been meaning to document. You can filter through your notes with the search bar.</p>
-                <p>Have some fun with the <strong>Nook Canvas</strong> to the right!</p>
+
+                <p>To get started, select "New Note" or enter <strong>"Shift + ~"" on your keyboard.</strong> You can filter through your notes with the search bar.</p>
+                <p>Have some fun with the <strong>Random Villager Game!</strong>  <br>How many clicks can you get to find <strong>Tom Nook</strong>?</p>
             </div>
             <div id="inputContainer">
- <input id="titleInput" placeholder="Title">
-            <textarea id="notesInput" placeholder="Write your note here" rows="10" cols="10"></textarea>
-            <input type="text" id="tagsInput" placeholder="Tags separated by commas">
+ <input id="titleInput" placeholder="Golden Slingshot Recipe">
+            <textarea id="notesInput" placeholder="1x Slingshot, 1x Gold Nugget" rows="10" cols="10"></textarea>
+            <input type="text" id="tagsInput" placeholder="recipes, tools, gold">
             </div>
             <div id="editorBtns">
                 <button class="btn" id="saveBtn">Save</button>
@@ -46,32 +48,17 @@
                 <button class="btn" id="closeBtn">Close</button>
             </div>
         </section>
-        <!-- <section id="widgetSection">
-            <div id="audio-container">
-                <form onsubmit="return false;">
-                  <select id="audio-select">
-                    <option>Select Audio</option>
-                    <option value="audio/oceanwaves.mp3">Ocean Waves</option>
-                    <option value="audio/birds.mp3">Birds Chirping</option>
-                    <option value="audio/rainforest.mp3">Rainforest</option>
-                    <option value="audio/water.mp3">River Stream</option>
-                  </select>
-                </form>
-                <button id="audio-button" onclick="submittedAudio()">Play</button>
-                <audio id="audioPlayer" loop>
-                  <source id="audio-src" type="audio/mp3" src="">
-                </audio>
-                <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7">
-              </div>
-            <button class="btn btn-wide" id="musicBtn" onclick="playMusic()">Play Music!</button>
-            <button class="btn btn-wide" id="whiteNoiseBtn" onclick="playWhiteNoise()">Play White Noise</button>
-            <button class="btn btn-wide" id="timerBtn" onclick="startTimer()">Start Timer</button>
-        </section> -->
+        <section id="widgetSection">
+        <div id="randomVillagerContainer">
+        </div>
+                    <button class="btn" id="randomVillagerBtn">Random Villager</button>
+
+        </section>
     </main>
     <footer>
         <p><a href="https://github.com/mlou-codes/Note-Taking-Application">Source Code</a></p>
     </footer>
-    <script src="scripts.js"></script>
+    <script type="module" src="main.mjs"></script>
 </body>
 
 </html>
