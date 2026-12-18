@@ -1,46 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Note Taking App</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+    <title>🦝 Nook Notes</title>
+        <meta property="og:title" content="lock_in.app" />
+      <meta property="og:description" content="an animal crossing website inspired website to take notes" />
+        <meta property="og:site_name" content="🦝 nook notes" />
+          <meta property="og:image" content="images/nook-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <header>
-       
-        <h1>Forget Me Not Notes!</h1>
+        <img src="images/nookLogo.webp"><h1>Nook Notes</h1>
     </header>
     <main>
-        <section id="left">
-                        <button id="newNote">New Note</button>
-
-                     <aside id="list"></aside>
-                                  <input id="search" placeholder="Search notes...">
-
+        <section id="historySection">
+            <button class="btn" id="newNoteBtn">New Note</button>
+            <aside id="notesHistory"></aside>
+            <input id="searchInput" placeholder="Search notes...">
         </section>
-
-        <section id="editor">
-            <input id="title" placeholder="Title">
-            <textarea id="content" placeholder="Write your note here"></textarea>
-                            <input type="text" id="tags" placeholder="Tags separated by commas">
-
-            <div class="editor-actions">
-                <button class="btn" id="saveButton">Save</button>
-                <button class="btn" id="deleteButton">Delete</button>
-                <button class="btn" id="closeButton">Close</button>
+        <section id="editorSection">
+            <div id="nullMessage">
+                <img src="images/nook-icon.png" height="100" width="100">
+                <h2>
+                  Welcome to Nook Notes! 
+                </h2>
+                <p>This is an <strong>animal-crossing inspired website</strong> of what a note-taking application could look like on the Nook Phone.</p>
+                <p>To get started, <strong>select "New Note" </strong>and write something you've been meaning to document. You can filter through your notes with the search bar.</p>
+                <p>Have some fun with the <strong>Nook Canvas</strong> to the right!</p>
+            </div>
+            <div id="inputContainer">
+ <input id="titleInput" placeholder="Title">
+            <textarea id="notesInput" placeholder="Write your note here" rows="10" cols="10"></textarea>
+            <input type="text" id="tagsInput" placeholder="Tags separated by commas">
+            </div>
+            <div id="editorBtns">
+                <button class="btn" id="saveBtn">Save</button>
+                <button class="btn" id="deleteBtn">Delete</button>
+                <button class="btn" id="closeBtn">Close</button>
             </div>
         </section>
-        <section id="widget">
+        <!-- <section id="widgetSection">
+            <div id="audio-container">
+                <form onsubmit="return false;">
+                  <select id="audio-select">
+                    <option>Select Audio</option>
+                    <option value="audio/oceanwaves.mp3">Ocean Waves</option>
+                    <option value="audio/birds.mp3">Birds Chirping</option>
+                    <option value="audio/rainforest.mp3">Rainforest</option>
+                    <option value="audio/water.mp3">River Stream</option>
+                  </select>
+                </form>
+                <button id="audio-button" onclick="submittedAudio()">Play</button>
+                <audio id="audioPlayer" loop>
+                  <source id="audio-src" type="audio/mp3" src="">
+                </audio>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.7">
+              </div>
             <button class="btn btn-wide" id="musicBtn" onclick="playMusic()">Play Music!</button>
             <button class="btn btn-wide" id="whiteNoiseBtn" onclick="playWhiteNoise()">Play White Noise</button>
             <button class="btn btn-wide" id="timerBtn" onclick="startTimer()">Start Timer</button>
-
-        </section>
+        </section> -->
     </main>
+    <footer>
+        <p><a href="https://github.com/mlou-codes/Note-Taking-Application">Source Code</a></p>
+    </footer>
     <script src="scripts.js"></script>
 </body>
+
 </html>
